@@ -37,7 +37,8 @@ text is too light", find out *which* text actually fails:
 python3 scripts/contrast.py /tmp/page.html
 ```
 
-The script prints every text run with its computed ratio. For heading order, run
+Check each `REVIEW` line in a browser. Unresolved runs have no ratio and do not
+cause exit 1 on their own. Use `--all` to see passing ratios. For heading order, run
 `python3 scripts/headings.py /tmp/page.html`. Before a course import or a UDOIT scan,
 run `python3 scripts/udoit_check.py --summary pages/*.html`. Fix what it reports. If it
 reports nothing and the user still sees a problem, the cause is Canvas's theme or the

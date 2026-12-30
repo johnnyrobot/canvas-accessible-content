@@ -109,10 +109,10 @@ PASS   3.54:1  (needs 3.0:1)  <p> #888888 on #ffffff  "Large gray text, looser t
 
 Exit code 1 on any failure, so it can gate an edit in CI or a pre-commit hook.
 
-**Scope:** it reads inline styles, which is the only styling Canvas keeps. It cannot
-see Canvas's own stylesheet, so text with no inline color is reported as inheriting a
-default rather than guessed at, and a gradient is approximated by its first color stop.
-It narrows where to look; it does not replace looking at the rendered page.
+**Scope** The checker reads inline styles and assumes black text on white at the root.
+It approximates gradients using the first color stop. A `REVIEW` line identifies an
+unresolved color that needs a browser check. These runs receive no ratio.
+Only a scored failure sets exit code 1. Reviews alone exit 0.
 
 ## The 8 templates
 
