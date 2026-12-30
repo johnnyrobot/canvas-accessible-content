@@ -24,7 +24,10 @@ def main():
                              encoding="utf-8")
         label = f'{case["name"]} ({case["script"]})'
         if run.stderr or run.returncode not in (0, 1):
-            print(f"{label}: unexpected exit {run.returncode} or stderr: {run.stderr}")
+            if case["exit"] != run.returncode:
+                print(f"{label}: unexpected exit {run.returncode} or stderr: {run.stderr}")
+            else:
+                print(f"{label}: stdout differs")
             failed = True
         elif args.update:
             case.update(stdout=run.stdout, exit=run.returncode)
