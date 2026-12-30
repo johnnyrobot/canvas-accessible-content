@@ -24,16 +24,16 @@ def main():
                              encoding="utf-8")
         label = f'{case["name"]} ({case["script"]})'
         if run.stderr or run.returncode not in (0, 1):
-            if case["exit"] != run.returncode:
-                print(f"{label}: unexpected exit {run.returncode} or stderr: {run.stderr}")
-            else:
-                print(f"{label}: stdout differs")
+            print(f"{label}: exit {run.returncode}, stderr: {run.stderr}")
             failed = True
         elif args.update:
             case.update(stdout=run.stdout, exit=run.returncode)
         elif (case["stdout"], case["exit"]) != (run.stdout, run.returncode):
             failed = True
-            print(f'{label}: expected exit {case["exit"]}, got {run.returncode}')
+            if case["exit"] != run.returncode:
+                print(f'{label}: expected exit {case["exit"]}, got {run.returncode}')
+            else:
+                print(f"{label}: stdout differs")
             print("".join(difflib.unified_diff(
                 case["stdout"].splitlines(True), run.stdout.splitlines(True),
                 fromfile="expected", tofile="actual")), end="")
