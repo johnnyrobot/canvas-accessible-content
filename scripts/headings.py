@@ -67,8 +67,8 @@ def main():
         if h["problem"] == "h1":
             print(f"FAIL  line {line}: <h1> in the body. Canvas renders the page title as the h1. \"{text[:70]}\"")
         elif h["problem"] == "skip":
-            prev = heads[i - 1]["level"] if i else 1
-            print(f"FAIL  line {line}: <h{level}> after <h{prev}> skips a level. \"{text[:70]}\"")
+            prev = f"<h{heads[i - 1]['level']}>" if i else "the page title"
+            print(f"FAIL  line {line}: <h{level}> after {prev} skips a level. \"{text[:70]}\"")
     print(f"\n{len(heads)} headings, {problems} problem(s).")
     if problems:
         print("Fix by changing the level to fit where the heading sits; keep its class so components still work.")

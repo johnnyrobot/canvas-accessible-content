@@ -121,6 +121,7 @@ Check the stored result, not your local draft:
 
 ```bash
 python3 scripts/contrast.py /tmp/after.html
+python3 scripts/headings.py /tmp/after.html
 ```
 
 ### 3. Look at the rendered page

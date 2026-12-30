@@ -37,7 +37,7 @@ git clone https://github.com/johnnyrobot/canvas-accessible-content \
 ```
 
 `~/.agents/skills/` works as a cross-runtime location for Codex, Copilot CLI, and
-Gemini CLI. The skill is plain Markdown plus one stdlib-only Python script — no
+Gemini CLI. The skill is plain Markdown plus three stdlib-only Python scripts — no
 install step, no dependencies.
 
 ## What's inside

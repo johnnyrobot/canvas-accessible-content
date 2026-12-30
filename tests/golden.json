@@ -586,7 +586,7 @@
     "html": "<h3>a</h3>",
     "script": "headings.py",
     "args": [],
-    "stdout": "FAIL  line 1: <h3> after <h1> skips a level. \"a\"\n\n1 headings, 1 problem(s).\nFix by changing the level to fit where the heading sits; keep its class so components still work.\n",
+    "stdout": "FAIL  line 1: <h3> after the page title skips a level. \"a\"\n\n1 headings, 1 problem(s).\nFix by changing the level to fit where the heading sits; keep its class so components still work.\n",
     "exit": 1
   },
   {

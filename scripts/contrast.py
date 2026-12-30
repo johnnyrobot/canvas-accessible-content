@@ -7,7 +7,7 @@ nearest painted background, and compute a ratio for every element that holds
 text of its own.
 
     contrast.py page.html
-    canvas-pp-cli pages show 88 my-page --json | jq -r .results.body | contrast.py -
+    canvas-pp-cli pages show 88 my-page --json --no-cache | jq -r .results.body | contrast.py -
 
 Exits 1 when any text fails, 0 when it all passes, so it can gate an edit.
 

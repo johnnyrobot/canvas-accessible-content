@@ -105,7 +105,7 @@ reached the page.
 | `references/templates.md` | 8 ready page templates + brand color rules |
 | `references/cli-workflow.md` | Verified `canvas-pp-cli` read/write/verify commands |
 | `references/ally.md` | What Anthology Ally flags, why, and what clears each issue |
-| `scripts/contrast.py` | WCAG AA contrast checker; exit 1 on any failure |
 | `references/udoit.md` | What UDOIT flags, why, and what clears each issue |
+| `scripts/contrast.py` | WCAG AA contrast checker; exit 1 on any failure |
 | `scripts/headings.py` | Heading-outline checker (no `<h1>`, no skipped levels); exit 1 on any problem |
 | `scripts/udoit_check.py` | Pre-scan for UDOIT's common findings (color alone, nondescript links, fake headings, skipped headings, long alt, long pages); exit 1 on any |
