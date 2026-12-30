@@ -263,6 +263,12 @@ def hexs(rgb):
     return "#%02x%02x%02x" % rgb
 
 
+def check(src):
+    c = Checker()
+    c.feed(src)
+    c.close()
+    return c.results
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -272,17 +278,12 @@ def main():
     ap.add_argument("--quiet", action="store_true",
                     help="print only the summary line")
     args = ap.parse_args()
-
     src = sys.stdin.read() if args.file == "-" else open(args.file, encoding="utf-8").read()
-
-    c = Checker()
-    c.feed(src)
-    c.close()
-
-    shown = c.results if args.all else [r for r in c.results if not r["pass"]]
-    failures = [r for r in c.results if not r["pass"]]
+    results = check(src)
+    failures = [r for r in results if not r["pass"]]
 
     if not args.quiet:
+        shown = results if args.all else failures
         for r in sorted(shown, key=lambda x: x["ratio"]):
             mark = "PASS" if r["pass"] else "FAIL"
             snippet = r["text"][:60] + ("..." if len(r["text"]) > 60 else "")
@@ -291,7 +292,7 @@ def main():
         if shown:
             print()
 
-    total = len(c.results)
+    total = len(results)
     print(f"{len(failures)} of {total} text runs fail WCAG AA "
           f"({AA_NORMAL}:1 normal, {AA_LARGE}:1 large).")
     if failures:
