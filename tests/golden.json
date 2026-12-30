@@ -552,7 +552,7 @@
     "args": [
       "--all"
     ],
-    "stdout": "FAIL   1.61:1  (needs 4.5:1)  <li> #cccccc on #ffffff  \"b\"\nFAIL   1.61:1  (needs 4.5:1)  <p> #cccccc on #ffffff  \"c\"\nFAIL   1.61:1  (needs 4.5:1)  <li> #cccccc on #ffffff  \"a\"\n\n3 of 3 text runs fail WCAG AA (4.5:1 normal, 3.0:1 large).\nFix by darkening the text color or lightening the background, then re-run. Confirm the finished page in a browser.\n",
+    "stdout": "FAIL   1.61:1  (needs 4.5:1)  <li> #cccccc on #ffffff  \"a\"\nPASS  21.00:1  (needs 4.5:1)  <li> #000000 on #ffffff  \"b\"\nPASS  21.00:1  (needs 4.5:1)  <p> #000000 on #ffffff  \"c\"\n\n1 of 3 text runs fail WCAG AA (4.5:1 normal, 3.0:1 large).\nFix by darkening the text color or lightening the background, then re-run. Confirm the finished page in a browser.\n",
     "exit": 1
   },
   {

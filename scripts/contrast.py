@@ -203,6 +203,17 @@ class Checker(html.parser.HTMLParser):
         if self.depth_skip:
             return
 
+        if tag == "li":
+            self.close_open(("li",), ("ul", "ol"))
+        elif tag == "p":
+            self.close_open(("p",))
+        elif tag in ("dt", "dd"):
+            self.close_open(("dt", "dd"), ("dl",))
+        elif tag == "tr":
+            self.close_open(("tr",), ("table",))
+        elif tag in ("td", "th"):
+            self.close_open(("td", "th"), ("tr", "table"))
+
         top = self.stack[-1]
         s = parse_style(attrs)
 
@@ -226,9 +237,17 @@ class Checker(html.parser.HTMLParser):
             return
         if self.depth_skip:
             return
-        if len(self.stack) > 1:
-            frame = self.stack.pop()
-            self.score(frame)
+        self.close_open((tag,))
+
+    def close_open(self, tags, boundaries=()):
+        for i in range(len(self.stack) - 1, 0, -1):
+            tag = self.stack[i].tag
+            if tag in boundaries:
+                return
+            if tag in tags:
+                while len(self.stack) > i:
+                    self.score(self.stack.pop())
+                return
 
     def handle_data(self, data):
         if self.depth_skip:
